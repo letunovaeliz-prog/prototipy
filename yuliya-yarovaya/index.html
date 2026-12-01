@@ -276,7 +276,7 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 .copy { max-width:62ch; }
 .copy p + p { margin-top:12px; }
 .steps { list-style:none; margin:27px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; counter-reset:meeting; }
-.steps li { counter-increment:meeting; border-top:1px solid var(--line); padding-top:13px; }
+.steps li { min-width:0; overflow-wrap:anywhere; counter-increment:meeting; border-top:1px solid var(--line); padding-top:13px; }
 .steps li::before { content:counter(meeting,decimal-leading-zero); display:block; margin-bottom:8px; color:var(--accent); font-size:14px; font-weight:600; }
 .steps p { margin-top:8px; color:var(--muted); }
 .method { margin-top:24px; max-width:72ch; color:var(--muted); }
@@ -336,6 +336,7 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
   .hero-photo img { height:auto; aspect-ratio:1.07; }
   .split { grid-template-columns:1fr; }
   .topics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .steps { grid-template-columns:minmax(0,1fr); gap:16px; margin-top:20px; }
   .about img { max-width:500px; height:390px; }
   .booking { padding:32px; }
   .scene-figures, .scene-armchair { width:100%; }
@@ -361,7 +362,6 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
   .topics { margin-top:22px; gap:12px; }
   .topics li { font-size:15px; }
   .teen .section { padding-block:42px; }
-  .steps { grid-template-columns:1fr; gap:16px; margin-top:20px; }
   .about img { height:300px; }
   .booking { padding:22px; border-radius:14px; }
 }
