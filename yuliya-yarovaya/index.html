@@ -323,23 +323,15 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 }
 @media (max-width:479px) {
   :root { --gutter:20px; --section:52px; }
-  h1 { font-size:clamp(36px,10.25vw,43px); }
   h2 { font-size:34px; }
   h3 { font-size:25px; }
-  .site-header { min-height:64px; gap:10px; }
   .brand { font-size:21px; }
-  .hero { padding-block:27px 35px; gap:25px; }
   .hero-role { margin-top:15px; font-size:14px; }
   .hero-interests,.hero-outcome { font-size:16px; }
   .formats { margin-top:17px; gap:8px; }
   .formats > div { padding:9px 10px; }
   .formats dd { font-size:15px; }
   .formats small { font-size:12px; }
-  .hero-actions { margin-top:17px; gap:2px; }
-  .hero-actions .primary { width:100%; }
-  .hero-photo { padding:0 8px 8px 0; }
-  .hero-photo::before { inset:8px 0 0 8px; border-radius:14px; }
-  .hero-photo img { border-radius:14px; }
   .experience dl { padding-block:15px; }
   .experience dl div { display:grid; gap:4px; }
   .experience dl div + div { padding-left:14px; }
@@ -351,6 +343,27 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
   .steps { grid-template-columns:1fr; gap:16px; margin-top:20px; }
   .about img { height:300px; }
   .booking { padding:22px; border-radius:14px; }
+}
+@media (max-width:599px) {
+  html { scroll-padding-top:64px; }
+  .skip { z-index:3; }
+  .site-header { position:sticky; top:0; z-index:2; width:100%; min-height:64px; padding-inline:var(--gutter); background:var(--bg); gap:12px; }
+  .brand { display:inline-flex; align-items:center; min-height:44px; }
+  .hero { grid-template-columns:minmax(0,1fr) clamp(78px,25vw,122px); gap:0 14px; padding-block:26px 35px; }
+  .hero-content { display:contents; }
+  .hero h1 { grid-column:1; grid-row:1; align-self:center; font-size:clamp(29px,8.35vw,41px); line-height:1.04; }
+  .hero-role,.hero-interests,.hero-outcome,.formats,.hero-actions { grid-column:1/-1; }
+  .hero-photo { grid-column:2; grid-row:1; align-self:center; padding:0 6px 6px 0; }
+  .hero-photo::before { inset:6px 0 0 6px; border-radius:12px; }
+  .hero-photo img { height:auto; aspect-ratio:.82; border-radius:12px; object-position:50% 40%; }
+  .hero-role { margin-top:17px; }
+  .formats { margin-top:18px; }
+  .hero-actions { margin-top:17px; gap:0; }
+  .hero-actions .primary { width:100%; }
+  .hero-actions .text-link { padding-inline:2px; }
+  .booking-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .footer { align-items:center; }
+  .footer a { display:inline-flex; align-items:center; min-height:44px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
 </style>
