@@ -322,6 +322,7 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 .booking .button.outline:active { background:#302944; }
 .booking :focus-visible { outline-color:#E6E2F8; }
 .footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-block:18px 26px; border-top:1px solid var(--line); font-size:14px; }
+.footer-links { display:flex; flex-wrap:wrap; gap:0 16px; }
 @media (max-width:1099px) { :root { --gutter:32px; --column-gap:36px; --section:72px; } }
 @media (max-width:799px) {
   :root { --gutter:24px; --column-gap:24px; --section:64px; }
@@ -463,22 +464,22 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
   <section class="faq" aria-labelledby="faq-title"><div class="wrap section split">
     <h2 id="faq-title">Частые вопросы</h2>
     <div>
-      <details><summary>Где проходит онлайн-консультация?</summary><p>В Яндекс Телемосте. Время подтверждаю в переписке и по СМС.</p></details>
+      <details><summary>Где проходит онлайн-консультация?</summary><p>В Яндекс Телемосте. Время встречи согласуем в Telegram.</p></details>
       <details><summary>Как оплатить консультацию?</summary><p>После встречи вы оплачиваете консультацию по QR-коду. Я отправляю чек самозанятой.</p></details>
-      <details><summary>Как отменить встречу?</summary><p>Бесплатная отмена возможна за 24 часа или раньше. При более поздней отмене встреча оплачивается. Исключения — внезапная госпитализация, смерть близкого или чрезвычайная ситуация.</p></details>
+      <details><summary>Как отменить встречу?</summary><p>Бесплатная отмена возможна за 24 часа или раньше. Условия поздней отмены и переноса обсуждаем при записи.</p></details>
       <details><summary>Консультация конфиденциальна?</summary><p>Я соблюдаю конфиденциальность и профессиональные этические нормы.</p></details>
     </div>
   </div></section>
   <section class="wrap section" id="booking" aria-labelledby="booking-title"><div class="booking split">
     <div class="scene scene-armchair" aria-hidden="true"><img src="assets/armchair.jpg" width="590" height="1280" alt="" loading="lazy"></div>
-    <div><h2 id="booking-title">Записаться на консультацию</h2><p>На B17 доступны онлайн-консультации и очный приём. Через Alter можно выбрать онлайн-встречу по условиям сервиса.</p></div>
+    <div><h2 id="booking-title">Записаться на консультацию</h2><p>Напишите в Telegram. Договоримся о формате консультации и удобном времени.</p></div>
     <div>
       <p class="price"><strong>3&nbsp;500&nbsp;₽</strong> · онлайн, 50 минут</p><p class="price"><strong>4&nbsp;000&nbsp;₽</strong> · очно, 55 минут<br>м. «Славянский бульвар»</p>
-      <div class="booking-actions"><a class="button light" href="https://www.b17.ru/yarovaya_yuliya/#consultation" target="_blank" rel="noopener noreferrer">Консультации на B17</a><a class="button outline" href="https://alter.ru/psychologists/msk/iuliia-iarovaia" target="_blank" rel="noopener noreferrer">Онлайн-запись на Alter</a></div>
+      <div class="booking-actions"><a class="button light" href="https://t.me/psyhotolerant" target="_blank" rel="noopener noreferrer">Записаться в Telegram</a></div>
     </div>
   </div></section>
 </main>
-<footer class="wrap footer"><span>Юлия Яровая · клинический психолог</span><a href="#top">Наверх</a></footer>
+<footer class="wrap footer"><span>Яровая Юлия Игоревна · самозанятая</span><nav class="footer-links" aria-label="Информация о консультациях"><a href="privacy.html">Персональные данные</a><a href="terms.html">Условия консультаций</a><a href="#top">Наверх</a></nav></footer>
 <script>
 (() => {
   const gallery = document.querySelector('[data-education-gallery]');
