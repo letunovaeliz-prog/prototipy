@@ -239,6 +239,7 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 .hero-role { margin-top:21px; font-size:15px; font-weight:600; }
 .hero-interests { margin-top:15px; max-width:55ch; color:var(--muted); font-size:17px; }
 .hero-outcome { margin-top:9px; max-width:55ch; font-size:17px; }
+.mobile-intro,.quick-link { display:none; }
 .formats { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:12px; margin-top:22px; }
 .formats > div { background:var(--tint); border-radius:10px; padding:12px 15px; }
 .formats dt { font-size:14px; font-weight:600; }
@@ -347,21 +348,27 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 @media (max-width:599px) {
   html { scroll-padding-top:64px; }
   .skip { z-index:3; }
-  .site-header { position:sticky; top:0; z-index:2; width:100%; min-height:64px; padding-inline:var(--gutter); background:var(--bg); gap:12px; }
+  .wrap { max-width:408px; }
+  .site-header { position:sticky; top:0; z-index:2; width:100%; max-width:none; min-height:64px; padding-inline:max(var(--gutter), calc((100% - 408px) / 2)); background:var(--bg); gap:12px; }
   .brand { display:inline-flex; align-items:center; min-height:44px; }
-  .hero { grid-template-columns:minmax(0,1fr) clamp(78px,25vw,122px); gap:0 14px; padding-block:26px 35px; }
+  .site-header .outline { border-radius:12px; }
+  .hero { display:flex; flex-direction:column; align-items:stretch; gap:0; padding-block:24px 37px; text-align:center; }
   .hero-content { display:contents; }
-  .hero h1 { grid-column:1; grid-row:1; align-self:center; font-size:clamp(29px,8.35vw,41px); line-height:1.04; }
-  .hero-role,.hero-interests,.hero-outcome,.formats,.hero-actions { grid-column:1/-1; }
-  .hero-photo { grid-column:2; grid-row:1; align-self:center; padding:0 6px 6px 0; }
-  .hero-photo::before { inset:6px 0 0 6px; border-radius:12px; }
-  .hero-photo img { height:auto; aspect-ratio:.82; border-radius:12px; object-position:50% 40%; }
-  .hero-role { margin-top:17px; }
-  .formats { margin-top:18px; }
-  .hero-actions { margin-top:17px; gap:0; }
-  .hero-actions .primary { width:100%; }
-  .hero-actions .text-link { padding-inline:2px; }
+  .hero-photo { order:-3; width:98px; max-width:none; align-self:center; padding:0 6px 6px 0; }
+  .hero-photo::before { inset:6px 0 0 6px; border-radius:20px; }
+  .hero-photo img { height:auto; aspect-ratio:1; border-radius:20px; object-position:50% 40%; }
+  .hero-role { order:-2; margin-top:12px; font-size:14px; }
+  .hero h1 { order:-1; margin:9px auto 0; max-width:17ch; font-size:clamp(29px,8.35vw,41px); line-height:1.04; text-wrap:balance; }
+  .hero-interests,.hero-outcome { display:none; }
+  .mobile-intro { display:block; margin:12px auto 0; max-width:39ch; color:var(--muted); font-size:16px; }
+  .formats { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:17px; text-align:left; }
+  .formats > div { border-radius:12px; }
+  .hero-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:15px; }
+  .hero-actions .primary { width:100%; min-height:54px; border-radius:14px; }
+  .hero-actions .text-link,.hero-actions .quick-link { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); font-size:15px; font-weight:500; text-decoration:none; }
+  .hero-actions .text-link:hover,.hero-actions .quick-link:hover { background:var(--tint); }
   .booking-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .booking-actions .button { border-radius:12px; }
   .footer { align-items:center; }
   .footer a { display:inline-flex; align-items:center; min-height:44px; }
 }
@@ -382,11 +389,12 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
       <p class="hero-role">Юлия Яровая · клинический психолог · КПТ</p>
       <p class="hero-interests">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, начнём с того, что сейчас мешает больше всего.</p>
       <p class="hero-outcome">На первой консультации обсудим вашу ситуацию и определим, над чем работать в первую очередь. Принимаю взрослых и подростков 15–18 лет.</p>
+      <p class="mobile-intro">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, на первой встрече обсудим вашу ситуацию и решим, с чего начать.</p>
       <dl class="formats">
         <div><dt>Онлайн</dt><dd>3&nbsp;500&nbsp;₽ · 50 мин</dd></div>
         <div><dt>Очно в Москве</dt><dd>4&nbsp;000&nbsp;₽ · 55 мин</dd><small>м. «Славянский бульвар»</small></div>
       </dl>
-      <div class="hero-actions"><a class="button primary" href="#booking">Записаться на консультацию</a><a class="text-link" href="#first">Как проходит первая встреча</a></div>
+      <div class="hero-actions"><a class="button primary" href="#booking">Записаться на консультацию</a><a class="text-link" href="#first">Как проходит первая встреча</a><a class="quick-link" href="#teens">Запись подростков 15–18 лет</a><a class="quick-link" href="#about">Обо мне и образовании</a></div>
     </div>
     <figure class="hero-photo"><img src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Юлия Яровая" fetchpriority="high"></figure>
   </section>
