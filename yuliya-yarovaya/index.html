@@ -287,9 +287,13 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 .profile-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; }
 .education { border-top:1px solid var(--line); }
 .education-track { display:grid; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--line) var(--paper); border:1px solid var(--line); border-radius:14px; background:var(--paper); }
-.education-card { min-width:0; min-height:164px; padding:24px; scroll-snap-align:start; }
-.education-card h3 { margin-top:7px; }
-.education-card p { margin-top:10px; color:var(--muted); }
+[data-education-gallery] { min-width:0; }
+.education-card { min-width:0; padding:24px; scroll-snap-align:start; }
+.education-card p { margin-top:8px; color:var(--muted); font-size:14px; }
+.education-meta { display:block; margin-top:2px; }
+.education-document { display:block; width:fit-content; max-width:100%; margin-top:14px; font-size:14px; }
+.education-document img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+.education-document span { display:inline-flex; align-items:center; min-height:44px; }
 .education-kind { color:var(--accent); font-size:14px; font-weight:600; }
 .education-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
 .education-controls[hidden] { display:none; }
@@ -298,7 +302,7 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 .education-controls .button[aria-disabled=true] { opacity:.48; cursor:default; background:transparent; }
 .education-count { margin-inline:4px; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
 @media (max-width:599px) {
-  .education-card { min-height:156px; padding:17px; }
+  .education-card { padding:17px; }
 }
 .faq { border-top:1px solid var(--line); }
 .faq details { border-bottom:1px solid var(--line); }
@@ -442,16 +446,78 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
   <section class="education" id="education" aria-labelledby="education-title"><div class="wrap section split">
     <h2 id="education-title">Образование</h2>
     <div data-education-gallery>
-      <div class="education-track" id="education-track" tabindex="0" role="group" aria-label="Карточки образования">
+      <div class="education-track" id="education-track" tabindex="0" role="group" aria-label="Карусель дипломов и сертификатов">
         <article class="education-card">
-          <span class="education-kind">Высшее образование</span>
           <h3>Психолого-педагогическое образование</h3>
-          <p>Бакалавриат, Национальный институт имени Екатерины Великой.</p>
+          <p><span class="education-kind">Диплом бакалавра</span> <span class="education-meta">Национальный институт имени Екатерины Великой · 2015</span></p>
+          <a class="education-document" href="assets/education/bachelor.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Психолого-педагогическое образование (в новой вкладке)">
+            <img src="assets/education/bachelor.webp" width="1800" height="1272" alt="" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
         </article>
         <article class="education-card">
-          <span class="education-kind">Профессиональное обучение</span>
-          <h3>Когнитивно-поведенческая терапия</h3>
-          <p>Полный курс, Академия современной психологии.</p>
+          <h3>Когнитивно-поведенческая терапия (КПТ): полный курс</h3>
+          <p><span class="education-kind">Диплом о профпереподготовке</span> <span class="education-meta">Академия современной психологии · 2024</span></p>
+          <a class="education-document" href="assets/education/cbt-diploma.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Когнитивно-поведенческая терапия (КПТ): полный курс (в новой вкладке)">
+            <img src="assets/education/cbt-diploma.webp" width="1800" height="1278" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
+        </article>
+        <article class="education-card">
+          <h3>Детская и подростковая психотерапия</h3>
+          <p><span class="education-kind">Удостоверение о повышении квалификации</span> <span class="education-meta">НАДПО · 160 часов · 2025</span></p>
+          <a class="education-document" href="assets/education/child-adolescent.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Детская и подростковая психотерапия (в новой вкладке)">
+            <img src="assets/education/child-adolescent.webp" width="1800" height="1289" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
+        </article>
+        <article class="education-card">
+          <h3>Актуальные проблемы психологического консультирования</h3>
+          <p><span class="education-kind">Удостоверение о повышении квалификации</span> <span class="education-meta">Институт современных психологических технологий · 184 ак. часа · 2018</span></p>
+          <a class="education-document" href="assets/education/counseling.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Актуальные проблемы психологического консультирования (в новой вкладке)">
+            <img src="assets/education/counseling.webp" width="1800" height="1256" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
+        </article>
+        <article class="education-card">
+          <h3>Психическое здоровье и образ жизни: современные подходы</h3>
+          <p><span class="education-kind">Удостоверение о повышении квалификации</span> <span class="education-meta">МГИМО МИД России · 16 часов · 2023</span></p>
+          <a class="education-document" href="assets/education/mental-health.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Психическое здоровье и образ жизни: современные подходы (в новой вкладке)">
+            <img src="assets/education/mental-health.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
+        </article>
+        <article class="education-card">
+          <h3>День знаний КПТ</h3>
+          <p><span class="education-kind">Сертификат участника конференции</span> <span class="education-meta">Ассоциация когнитивно-поведенческой психотерапии · 2024</span></p>
+          <a class="education-document" href="assets/education/cbt-knowledge-day.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: День знаний КПТ (в новой вкладке)">
+            <img src="assets/education/cbt-knowledge-day.webp" width="1280" height="902" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
+        </article>
+        <article class="education-card">
+          <h3>Суицидология: актуальные проблемы, вызовы и современные решения</h3>
+          <p><span class="education-kind">Сертификат участника конференции</span> <span class="education-meta">Ассоциация когнитивно-поведенческой психотерапии · 2023</span></p>
+          <a class="education-document" href="assets/education/suicidology-conference.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Суицидология: актуальные проблемы, вызовы и современные решения (в новой вкладке)">
+            <img src="assets/education/suicidology-conference.webp" width="1280" height="902" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
+        </article>
+        <article class="education-card">
+          <h3>Школа ППЧ</h3>
+          <p><span class="education-kind">Сертификат о прохождении курса</span> <span class="education-meta">Психология по-человечески · 68 ак. часов · 2023</span></p>
+          <a class="education-document" href="assets/education/ppch-course.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Школа ППЧ (в новой вкладке)">
+            <img src="assets/education/ppch-course.webp" width="800" height="566" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
+        </article>
+        <article class="education-card">
+          <h3>КПТ: теория и основные техники</h3>
+          <p><span class="education-kind">Сертификат участника вебинара</span> <span class="education-meta">НАДПО · 2022</span></p>
+          <a class="education-document" href="assets/education/cbt-webinar.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: КПТ: теория и основные техники (в новой вкладке)">
+            <img src="assets/education/cbt-webinar.webp" width="1280" height="888" alt="" loading="lazy" decoding="async">
+            <span>Открыть крупнее</span>
+          </a>
         </article>
       </div>
       <div class="education-controls" hidden>
@@ -513,7 +579,7 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   track.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.target !== track || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
