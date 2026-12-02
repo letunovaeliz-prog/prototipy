@@ -266,6 +266,9 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
 .scene { position:absolute; inset:0 0 0 auto; overflow:hidden; pointer-events:none; container-type:size; z-index:-1; }
 .scene img { position:absolute; display:block; top:50%; left:50%; height:auto; max-width:none; }
 .scene::after { content:""; position:absolute; inset:0; }
+.hero-screen { position:relative; isolation:isolate; }
+.scene-hero { inset:0; opacity:.2; }
+.scene-hero img { width:100cqh; height:100cqw; object-fit:cover; transform:translate(-50%,-50%) rotate(90deg); }
 .scene-figures { width:55%; }
 .scene-figures img { top:auto; bottom:0; width:max(118cqw,94.56cqh); transform:translate(-50%,27.5%); }
 .scene-figures::after { background:linear-gradient(90deg, #E6EAF5 0%, #E6EAF5ee 24%, #E6EAF5b8 72%, #E6EAF5a8 100%); }
@@ -403,20 +406,23 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
   <a class="button small outline" href="#booking">Записаться</a>
 </header>
 <main id="main">
-  <section class="wrap hero" aria-labelledby="hero">
-    <div class="hero-content">
-      <h1 id="hero">Разберёмся, что вас беспокоит и с чего начать</h1>
-      <p class="hero-role">Юлия Яровая · клинический психолог · КПТ</p>
-      <p class="hero-interests">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, начнём с того, что сейчас мешает больше всего.</p>
-      <p class="hero-outcome">На первой консультации обсудим вашу ситуацию и определим, над чем работать в первую очередь. Принимаю взрослых и подростков 15–18 лет.</p>
-      <p class="mobile-intro">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, на первой встрече обсудим вашу ситуацию и решим, с чего начать.</p>
-      <dl class="formats">
-        <div><dt>Онлайн</dt><dd>3&nbsp;500&nbsp;₽ · 50 мин</dd></div>
-        <div><dt>Очно в Москве</dt><dd>4&nbsp;000&nbsp;₽ · 55 мин</dd><small>м. «Славянский бульвар»</small></div>
-      </dl>
-      <div class="hero-actions"><a class="button primary" href="#booking">Записаться на консультацию</a><a class="text-link" href="#first">Как проходит первая встреча</a><a class="quick-link" href="#teens">Запись подростков 15–18 лет</a><a class="quick-link" href="#about">Обо мне и образовании</a></div>
+  <section class="hero-screen" aria-labelledby="hero">
+    <div class="scene scene-hero" aria-hidden="true"><img src="assets/hero-threads.jpg" width="750" height="1108" alt=""></div>
+    <div class="wrap hero">
+      <div class="hero-content">
+        <h1 id="hero">Разберёмся, что вас беспокоит и с чего начать</h1>
+        <p class="hero-role">Юлия Яровая · клинический психолог · КПТ</p>
+        <p class="hero-interests">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, начнём с того, что сейчас мешает больше всего.</p>
+        <p class="hero-outcome">На первой консультации обсудим вашу ситуацию и определим, над чем работать в первую очередь. Принимаю взрослых и подростков 15–18 лет.</p>
+        <p class="mobile-intro">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, на первой встрече обсудим вашу ситуацию и решим, с чего начать.</p>
+        <dl class="formats">
+          <div><dt>Онлайн</dt><dd>3&nbsp;500&nbsp;₽ · 50 мин</dd></div>
+          <div><dt>Очно в Москве</dt><dd>4&nbsp;000&nbsp;₽ · 55 мин</dd><small>м. «Славянский бульвар»</small></div>
+        </dl>
+        <div class="hero-actions"><a class="button primary" href="#booking">Записаться на консультацию</a><a class="text-link" href="#first">Как проходит первая встреча</a><a class="quick-link" href="#teens">Запись подростков 15–18 лет</a><a class="quick-link" href="#about">Обо мне и образовании</a></div>
+      </div>
+      <figure class="hero-photo"><img src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Юлия Яровая" fetchpriority="high"></figure>
     </div>
-    <figure class="hero-photo"><img src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Юлия Яровая" fetchpriority="high"></figure>
   </section>
   <div class="experience"><dl class="wrap"><div><dt>14 лет</dt><dd>в психологии</dd></div><div><dt>8 лет</dt><dd>непрерывной практики</dd></div></dl></div>
   <section class="wrap section" id="topics" aria-labelledby="topics-title">
