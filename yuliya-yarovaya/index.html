@@ -200,6 +200,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @font-face{font-family:"PT Serif";src:url(assets/pt-serif.ttf) format("truetype");font-weight:400;font-display:swap;}@font-face{font-family:"Golos Text";src:url(assets/golos-text.ttf) format("truetype");font-weight:400 700;font-display:swap;}
 :root {
   --cream:#F8F1E3;
+  --hero-light:#FFF8F3;
+  --hero-warm:#F5E5E0;
   --paper:#FFFCF6;
   --ink:#142830;
   --muted:#40535B;
@@ -236,7 +238,7 @@ a:hover { color:var(--blue-hover); }
 .skip { position:absolute; z-index:2; left:12px; top:12px; padding:8px 16px; background:var(--paper); transform:translateY(-180%); }
 .skip:focus { transform:none; }
 
-.header { background:var(--cream); }
+.header { background:var(--hero-light); }
 .site-header { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:76px; border-bottom:1px solid var(--line); font-family:var(--display); }
 .brand { color:var(--ink); font-size:21px; font-weight:650; letter-spacing:-.03em; white-space:nowrap; }
 .site-header nav { display:flex; align-items:center; gap:clamp(16px,3vw,42px); }
@@ -248,8 +250,8 @@ a:hover { color:var(--blue-hover); }
 .button.light:hover { background:#FFD3C3; }
 .text-link { display:inline-flex; align-items:center; min-height:44px; font:600 15px/1.3 var(--display); }
 
-.hero-screen { position:relative; isolation:isolate; overflow:hidden; background:var(--cream); }
-.hero-backdrop { position:absolute; z-index:-1; inset:0; overflow:hidden; container-type:size; opacity:.08; pointer-events:none; }
+.hero-screen { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(135deg,var(--hero-light),var(--hero-warm)); }
+.hero-backdrop { position:absolute; z-index:-1; inset:0; overflow:hidden; container-type:size; opacity:.045; pointer-events:none; }
 .hero-backdrop img { position:absolute; top:50%; left:50%; width:100cqh; height:100cqw; object-fit:cover; transform:translate(-50%,-50%) rotate(90deg); }
 .hero { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:clamp(30px,6vw,84px); align-items:center; padding-block:clamp(46px,5.5vw,80px) clamp(55px,6vw,95px); }
 .hero-role { margin-top:20px; font:650 15px/1.4 var(--display); }
@@ -275,7 +277,7 @@ a:hover { color:var(--blue-hover); }
 .teen-photo img { position:absolute; left:50%; top:48.8%; width:112%; height:auto; transform:translate(-50%,-50%); }
 .copy p { margin-top:13px; }
 
-.about { position:relative; isolation:isolate; overflow:hidden; background:var(--cream); }
+.about { position:relative; isolation:isolate; overflow:hidden; background:var(--hero-warm); }
 .about .split { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:center; }
 .about img { display:block; width:100%; max-width:390px; height:auto; aspect-ratio:1.04; object-fit:cover; object-position:50% 33%; border-radius:49% 41% 16px 16px / 37% 45% 16px 16px; }
 .about p { max-width:57ch; }
