@@ -222,7 +222,7 @@ body { margin:0; background:var(--paper); color:var(--ink); font:400 18px/1.55 v
 ::selection { background:var(--sky); color:var(--ink); }
 h1,h2,h3,p,figure,dl,dd { margin:0; }
 h1,h2,h3 { font-family:var(--display); line-height:1.08; font-weight:650; letter-spacing:-.035em; }
-h1 { font-size:clamp(45px,5.35vw,77px); max-width:13ch; }
+h1 { font-size:clamp(44px,4.9vw,70px); max-width:13ch; }
 h1 span { color:var(--blue); }
 h2 { font-size:clamp(34px,4.35vw,61px); text-wrap:balance; }
 h3 { font-size:clamp(21px,2.2vw,31px); letter-spacing:-.025em; overflow-wrap:anywhere; }
@@ -248,20 +248,20 @@ a:hover { color:var(--blue-hover); }
 .text-link { display:inline-flex; align-items:center; min-height:44px; font:600 15px/1.3 var(--display); }
 
 .hero-screen { position:relative; isolation:isolate; overflow:hidden; background:var(--cream); }
-.hero-backdrop { position:absolute; z-index:-1; inset:0; overflow:hidden; container-type:size; opacity:.14; pointer-events:none; }
+.hero-backdrop { position:absolute; z-index:-1; inset:0; overflow:hidden; container-type:size; opacity:.08; pointer-events:none; }
 .hero-backdrop img { position:absolute; top:50%; left:50%; width:100cqh; height:100cqw; object-fit:cover; transform:translate(-50%,-50%) rotate(90deg); }
-.hero { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr); gap:clamp(28px,6.5vw,92px); align-items:center; padding-block:clamp(40px,5.4vw,76px); }
+.hero { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:clamp(30px,6vw,84px); align-items:center; padding-block:clamp(46px,5.5vw,80px) clamp(55px,6vw,95px); }
 .hero-role { margin-top:20px; font:650 15px/1.4 var(--display); }
 .hero-intro { max-width:46ch; margin-top:10px; color:var(--muted); }
 .experience { display:flex; flex-wrap:wrap; column-gap:clamp(20px,3vw,42px); row-gap:6px; margin:23px 0 0; padding:0; list-style:none; color:var(--ink); font:500 15px/1.45 var(--display); }
 .experience strong { font-size:20px; font-weight:700; }
 .hero-actions { margin-top:24px; }
-.hero-photo img { display:block; width:100%; aspect-ratio:1 / 1.11; height:auto; object-fit:cover; object-position:50% 42%; border-radius:16px; }
+.hero-photo img { display:block; width:min(84%,410px); margin-inline:auto; aspect-ratio:.86; height:auto; object-fit:cover; object-position:50% 44%; border-radius:48% 48% 16px 16px / 34% 34% 16px 16px; }
 
-.topics-section { background:var(--sky); }
-.topics { list-style:none; margin:0; padding:0; font:550 clamp(17px,2vw,23px)/1.3 var(--display); }
-.topics li { padding:12px 0; border-bottom:1px solid var(--line); }
-.topics li:first-child { padding-top:0; }
+.topics-section { background:var(--paper); }
+.topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(18px,3vw,46px); list-style:none; margin:0; padding:0; font:550 clamp(16px,1.72vw,22px)/1.3 var(--display); }
+.topics li { padding:14px 0; border-bottom:1px solid var(--line); }
+.topics li:first-child { padding-top:14px; }
 .limits { margin-top:20px; color:var(--muted); }
 .teen { background:var(--deep); color:var(--paper); }
 .teen .split { align-items:center; }
@@ -276,13 +276,13 @@ a:hover { color:var(--blue-hover); }
 
 .first h2 { max-width:22ch; }
 .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,4vw,56px); margin:34px 0 0; padding:0; list-style:none; counter-reset:meeting; }
-.steps li { min-width:0; border-top:1px solid var(--line); padding-top:14px; counter-increment:meeting; }
-.steps li::before { display:block; content:counter(meeting,decimal-leading-zero); margin-bottom:10px; color:var(--blue); font:650 16px/1.2 var(--display); }
-.steps p { margin-top:8px; color:var(--muted); overflow-wrap:break-word; }
-.method { max-width:65ch; margin-top:25px; color:var(--muted); }
-.about { background:var(--cream); }
-.about .split { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center; }
-.about img { display:block; width:100%; max-width:460px; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 33%; border-radius:16px; }
+.steps li { min-width:0; border-top:1px solid #91A4F2; padding-top:14px; counter-increment:meeting; }
+.steps li::before { display:block; content:counter(meeting,decimal-leading-zero); margin-bottom:12px; color:#C5D4FF; font:650 clamp(18px,2.6vw,34px)/1.15 var(--display); }
+.steps p { margin-top:8px; color:#EFF2FF; overflow-wrap:break-word; }
+.method { max-width:65ch; margin-top:25px; color:#EFF2FF; }
+.about { position:relative; isolation:isolate; overflow:hidden; background:var(--cream); }
+.about .split { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:center; }
+.about img { display:block; width:100%; max-width:390px; height:auto; aspect-ratio:1.04; object-fit:cover; object-position:50% 33%; border-radius:49% 41% 16px 16px / 37% 45% 16px 16px; }
 .about p { max-width:57ch; }
 .about .text-link { margin-top:10px; }
 
@@ -304,16 +304,16 @@ a:hover { color:var(--blue-hover); }
 .education-controls .button[aria-disabled=true] { opacity:.58; cursor:default; background:transparent; }
 .education-count { min-width:42px; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
 
-.booking { background:var(--sky); }
-.booking .split { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+.booking { background:var(--cream); }
+.booking .split { grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); align-items:center; }
 .booking-photo { position:relative; overflow:hidden; max-width:450px; aspect-ratio:1.75; margin-top:25px; border-radius:16px; }
 .booking-photo img { position:absolute; left:50%; top:50%; width:110%; height:auto; transform:translate(-50%,-47%); }
-.offer-list { margin:0; }
-.offer-list > div { display:flex; align-items:center; justify-content:space-between; gap:10px 22px; padding:18px 0; border-bottom:1px solid var(--line); }
-.offer-list > div:first-child { border-top:1px solid var(--line); }
+.offer-list { margin:0; border-block:1px solid #8B9FA4; }
+.offer-list > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(105px,auto); align-items:center; gap:14px 28px; padding:20px 0; }
+.offer-list > div:first-child { border-bottom:1px solid #8B9FA4; }
 .offer-list dt { font:650 clamp(18px,2.1vw,28px)/1.15 var(--display); letter-spacing:-.025em; }
 .offer-list dt span { display:block; margin-top:4px; color:var(--muted); font:400 16px/1.35 var(--body); letter-spacing:normal; }
-.offer-list dd { text-align:right; font:650 clamp(20px,2.4vw,32px)/1.1 var(--display); }
+.offer-list dd { border-left:1px dashed #8B9FA4; padding-left:22px; text-align:right; font:650 clamp(20px,2.65vw,35px)/1.1 var(--display); }
 .offer-list dd span { display:block; margin-top:5px; color:var(--muted); font:400 16px/1.35 var(--body); }
 .booking p { margin-top:18px; max-width:39ch; }
 .booking-actions { margin-top:18px; }
@@ -361,6 +361,55 @@ a:hover { color:var(--blue-hover); }
   html { scroll-behavior:auto; }
   .button { transition:none; }
 }
+
+.hero-screen::before {
+  content:""; position:absolute; z-index:-2; inset:0 0 0 52%;
+  border-radius:36px 0 0 110px; background:#B8D7E4;
+}
+.hero-photo { position:relative; isolation:isolate; }
+.hero-photo::before,.hero-photo::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  border:2px solid #F8F1E3; border-radius:50%;
+}
+.hero-photo::before { inset:3% 0 32% 2%; transform:rotate(-18deg); }
+.hero-photo::after { inset:30% 1% 1% 13%; transform:rotate(24deg); }
+.hero h1 span { display:block; }
+.hero-actions .button { background:var(--ink); }
+.hero-actions .button:hover { background:var(--blue-hover); }
+.about::before {
+  content:""; position:absolute; z-index:-1; inset:0 -9% 0;
+  border-radius:50% 50% 0 0 / clamp(48px,8vw,108px);
+  background:var(--sky);
+}
+.about .section { padding-top:calc(var(--space) + clamp(20px,4vw,52px)); }
+.topics-section .split { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+.topics-section h2 span,.booking h2 span { color:var(--blue); }
+.first { background:var(--blue); color:#FFF; }
+.first :focus-visible { outline-color:#FFF; }
+.first .method { border-top:1px solid #91A4F2; padding-top:19px; }
+.booking .booking-content {
+  border:1px solid #8B9FA4; border-radius:16px; background:var(--paper);
+  padding:clamp(17px,3.2vw,38px);
+}
+@media (max-width:850px) {
+  .first .steps li { grid-template-columns:2.1rem minmax(0,1fr); }
+}
+@media (max-width:700px) {
+  .hero-screen::before { display:none; }
+  .hero { padding-bottom:0; }
+  .hero-photo { width:calc(100% + 2 * var(--gutter)); margin-inline:calc(-1 * var(--gutter)); padding:24px 5% 29px; border-radius:48px 0 0 0; background:#B8D7E4; }
+  .hero-photo img { width:min(75%,340px); aspect-ratio:1.14; max-height:none; object-position:50% 30%; }
+  .hero-photo::before { inset:11% 8% 28%; }
+  .hero-photo::after { inset:34% 6% 5% 6%; }
+  .about .split,.topics-section .split,.booking .split { grid-template-columns:minmax(0,1fr); }
+  .about img { max-width:310px; }
+  .offer-list dd { padding-left:10px; }
+}
+@media (max-width:410px) {
+  .topics { grid-template-columns:minmax(0,1fr); }
+  .topics li { padding-block:10px; }
+  .offer-list > div { column-gap:12px; }
+}
 </style>
 </head>
 <body id="top">
@@ -392,9 +441,17 @@ a:hover { color:var(--blue-hover); }
       <figure class="hero-photo"><img src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Портрет Юлии Яровой" fetchpriority="high"></figure>
     </div>
   </section>
+  <section class="about" id="about" aria-labelledby="about-title"><div class="wrap section split">
+    <img src="assets/yuliya-outdoors.jpg" width="600" height="800" alt="Юлия Яровая на улице" loading="lazy">
+    <div class="copy"><h2 id="about-title">Обо мне</h2>
+      <p>Клинический психолог и&nbsp;психолог-педагог. Получила высшее образование в&nbsp;Национальном институте имени Екатерины Великой и&nbsp;прошла обучение по&nbsp;когнитивно-поведенческой терапии.</p>
+      <p>Соблюдаю профессиональные этические нормы и&nbsp;конфиденциальность. Регулярно прохожу супервизию и&nbsp;нахожусь в&nbsp;личной терапии.</p>
+      <a class="text-link" href="#education">Смотреть дипломы и&nbsp;сертификаты</a>
+    </div>
+  </div></section>
   <section class="topics-section" id="topics" aria-labelledby="topics-title">
     <div class="wrap section split">
-      <div><h2 id="topics-title">С&nbsp;чем ко&nbsp;мне обращаются</h2>
+      <div><h2 id="topics-title">С&nbsp;чем ко&nbsp;мне <span>обращаются</span></h2>
         <p class="limits">Я не работаю с&nbsp;зависимостями и&nbsp;не беру расстройства пищевого поведения как основной запрос.</p>
       </div>
       <ul class="topics"><li>Тревога, страхи и&nbsp;панические атаки</li><li>Сомнения в&nbsp;себе и&nbsp;самооценка</li><li>Трудности в&nbsp;отношениях с&nbsp;близкими</li><li>Выгорание и&nbsp;апатия</li><li>Депрессивные состояния</li><li>Жизненные перемены и&nbsp;кризисы</li><li>Сложности с&nbsp;пониманием эмоций</li></ul>
@@ -411,19 +468,13 @@ a:hover { color:var(--blue-hover); }
       <figure class="teen-photo" aria-hidden="true"><img src="assets/wooden-figures.jpg" width="590" height="1280" alt="" loading="lazy"></figure>
     </div>
   </section>
-  <section class="wrap section first" id="first" aria-labelledby="first-title">
+  <section class="first" id="first" aria-labelledby="first-title">
+    <div class="wrap section">
     <h2 id="first-title">Как проходит первая встреча</h2>
     <ol class="steps"><li><h3>Знакомимся</h3><p>Вы рассказываете о&nbsp;том, что сейчас вас беспокоит.</p></li><li><h3>Уточняем запрос</h3><p>Если трудно сформулировать, с&nbsp;чем вы пришли, разберёмся вместе.</p></li><li><h3>Намечаем первый шаг</h3><p>Определяем, над чем стоит работать в&nbsp;первую очередь.</p></li></ol>
     <p class="method">В&nbsp;КПТ мы разбираемся, как связаны мысли, чувства и&nbsp;поступки, и&nbsp;ищем, что можно изменить в&nbsp;привычных реакциях.</p>
-  </section>
-  <section class="about" id="about" aria-labelledby="about-title"><div class="wrap section split">
-    <img src="assets/yuliya-outdoors.jpg" width="600" height="800" alt="Юлия Яровая на улице" loading="lazy">
-    <div class="copy"><h2 id="about-title">Обо мне</h2>
-      <p>Клинический психолог и&nbsp;психолог-педагог. Получила высшее образование в&nbsp;Национальном институте имени Екатерины Великой и&nbsp;прошла обучение по&nbsp;когнитивно-поведенческой терапии.</p>
-      <p>Соблюдаю профессиональные этические нормы и&nbsp;конфиденциальность. Регулярно прохожу супервизию и&nbsp;нахожусь в&nbsp;личной терапии.</p>
-      <a class="text-link" href="#education">Смотреть дипломы и&nbsp;сертификаты</a>
     </div>
-  </div></section>
+  </section>
   <section class="education" id="education" aria-labelledby="education-title"><div class="wrap section">
     <h2 id="education-title">Дипломы и&nbsp;сертификаты</h2>
     <div data-education-gallery>
@@ -511,10 +562,10 @@ a:hover { color:var(--blue-hover); }
   <section class="booking" id="booking" aria-labelledby="booking-title">
     <div class="wrap section split">
       <div>
-        <h2 id="booking-title">Форматы работы</h2>
+        <h2 id="booking-title">Форматы <span>работы</span></h2>
         <figure class="booking-photo" aria-hidden="true"><img src="assets/armchair.jpg" width="590" height="1280" alt="" loading="lazy"></figure>
       </div>
-      <div>
+      <div class="booking-content">
         <dl class="offer-list">
           <div><dt>Онлайн<span>Яндекс Телемост</span></dt><dd>3&nbsp;500&nbsp;₽<span>50&nbsp;минут</span></dd></div>
           <div><dt>Очно&nbsp;в&nbsp;Москве<span>м. «Славянский бульвар»</span></dt><dd>4&nbsp;000&nbsp;₽<span>55&nbsp;минут</span></dd></div>
