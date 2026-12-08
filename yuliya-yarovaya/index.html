@@ -256,7 +256,7 @@ a:hover { color:var(--blue-hover); }
 .experience { display:flex; flex-wrap:wrap; column-gap:clamp(20px,3vw,42px); row-gap:6px; margin:23px 0 0; padding:0; list-style:none; color:var(--ink); font:500 15px/1.45 var(--display); }
 .experience strong { font-size:20px; font-weight:700; }
 .hero-actions { margin-top:24px; }
-.hero-photo img { display:block; width:min(84%,410px); margin-inline:auto; aspect-ratio:.86; height:auto; object-fit:cover; object-position:50% 44%; border-radius:48% 48% 16px 16px / 34% 34% 16px 16px; }
+.hero-photo .portrait { display:block; width:min(84%,410px); margin-inline:auto; aspect-ratio:.86; height:auto; object-fit:cover; object-position:50% 44%; border-radius:48% 48% 16px 16px / 34% 34% 16px 16px; }
 
 .topics-section { background:var(--paper); }
 .topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(18px,3vw,46px); list-style:none; margin:0; padding:0; font:550 clamp(16px,1.72vw,22px)/1.3 var(--display); }
@@ -349,7 +349,7 @@ a:hover { color:var(--blue-hover); }
   .experience { margin-top:16px; font-size:13px; }
   .experience strong { font-size:17px; }
   .hero-actions { margin-top:18px; }
-  .hero-photo img { aspect-ratio:1.4; max-height:420px; object-position:50% 28%; }
+  .hero-photo .portrait { aspect-ratio:1.4; max-height:420px; object-position:50% 28%; }
   .teen-photo { justify-self:start; }
   .booking-photo { display:none; }
   .education-card { padding-inline:3px; }
@@ -398,7 +398,7 @@ a:hover { color:var(--blue-hover); }
   .hero-screen::before { display:none; }
   .hero { padding-bottom:0; }
   .hero-photo { width:calc(100% + 2 * var(--gutter)); margin-inline:calc(-1 * var(--gutter)); padding:24px 5% 29px; border-radius:48px 0 0 0; background:#B8D7E4; }
-  .hero-photo img { width:min(75%,340px); aspect-ratio:1.14; max-height:none; object-position:50% 30%; }
+  .hero-photo .portrait { width:min(75%,340px); aspect-ratio:1.14; max-height:none; object-position:50% 30%; }
   .hero-photo::before { inset:11% 8% 28%; }
   .hero-photo::after { inset:34% 6% 5% 6%; }
   .about .split,.topics-section .split,.booking .split { grid-template-columns:minmax(0,1fr); }
@@ -409,6 +409,32 @@ a:hover { color:var(--blue-hover); }
   .topics { grid-template-columns:minmax(0,1fr); }
   .topics li { padding-block:10px; }
   .offer-list > div { column-gap:12px; }
+}
+
+.sticker { display:block; width:var(--sticker-size); height:auto; aspect-ratio:1; object-fit:contain; pointer-events:none; }
+.sticker-compass {
+  --sticker-size:clamp(112px,14vw,198px);
+  position:absolute; z-index:1; right:-1%; bottom:-6%;
+  transform:rotate(9deg);
+}
+.topics-heading,.first-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px 26px; }
+.topics-heading { grid-template-columns:minmax(0,1fr) minmax(78px,28%); }
+.topics-heading .sticker { --sticker-size:100%; transform:rotate(-10deg); }
+.teen-visual { position:relative; width:100%; max-width:520px; justify-self:end; align-self:center; }
+.teen-visual .sticker {
+  --sticker-size:clamp(99px,13vw,176px);
+  position:absolute; right:-4%; bottom:-10%; transform:rotate(8deg);
+}
+.first-heading .sticker { --sticker-size:clamp(110px,15vw,202px); margin:-18px 6% -10px 0; transform:rotate(10deg); }
+@media (max-width:700px) {
+  .sticker-compass { --sticker-size:clamp(95px,29vw,150px); right:3%; bottom:2%; }
+  .topics-heading { max-width:490px; gap:12px; grid-template-columns:minmax(0,1fr) minmax(62px,27%); }
+  .topics-heading h2 { font-size:clamp(30px,8.35vw,42px); }
+  .teen-visual { justify-self:start; }
+  .teen-visual .sticker { right:0; bottom:-6%; }
+  .first-heading { gap:8px; }
+  .first-heading .sticker { --sticker-size:clamp(73px,22vw,118px); margin:0; }
+  .first-heading h2 { font-size:clamp(27px,7.2vw,49px); }
 }
 </style>
 </head>
@@ -438,7 +464,7 @@ a:hover { color:var(--blue-hover); }
         </ul>
         <div class="hero-actions"><a class="button" href="#booking">Записаться на&nbsp;консультацию</a></div>
       </div>
-      <figure class="hero-photo"><img src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Портрет Юлии Яровой" fetchpriority="high"></figure>
+      <figure class="hero-photo"><img class="portrait" src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Портрет Юлии Яровой" fetchpriority="high"><img class="sticker sticker-compass" src="assets/stickers/compass.webp" width="440" height="440" alt="" aria-hidden="true" decoding="async"></figure>
     </div>
   </section>
   <section class="about" id="about" aria-labelledby="about-title"><div class="wrap section split">
@@ -451,7 +477,7 @@ a:hover { color:var(--blue-hover); }
   </div></section>
   <section class="topics-section" id="topics" aria-labelledby="topics-title">
     <div class="wrap section split">
-      <div><h2 id="topics-title">С&nbsp;чем ко&nbsp;мне <span>обращаются</span></h2>
+      <div><div class="topics-heading"><h2 id="topics-title">С&nbsp;чем ко&nbsp;мне <span>обращаются</span></h2><img class="sticker" src="assets/stickers/thread.webp" width="440" height="440" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
         <p class="limits">Я не работаю с&nbsp;зависимостями и&nbsp;не беру расстройства пищевого поведения как основной запрос.</p>
       </div>
       <ul class="topics"><li>Тревога, страхи и&nbsp;панические атаки</li><li>Сомнения в&nbsp;себе и&nbsp;самооценка</li><li>Трудности в&nbsp;отношениях с&nbsp;близкими</li><li>Выгорание и&nbsp;апатия</li><li>Депрессивные состояния</li><li>Жизненные перемены и&nbsp;кризисы</li><li>Сложности с&nbsp;пониманием эмоций</li></ul>
@@ -465,12 +491,12 @@ a:hover { color:var(--blue-hover); }
         <p>Стоимость и&nbsp;длительность такие же, как для взрослых.</p>
         <a class="button light" href="#booking">Записаться на&nbsp;консультацию</a>
       </div>
-      <figure class="teen-photo" aria-hidden="true"><img src="assets/wooden-figures.jpg" width="590" height="1280" alt="" loading="lazy"></figure>
+      <div class="teen-visual"><figure class="teen-photo" aria-hidden="true"><img src="assets/wooden-figures.jpg" width="590" height="1280" alt="" loading="lazy"></figure><img class="sticker" src="assets/stickers/dialogue.webp" width="440" height="440" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
     </div>
   </section>
   <section class="first" id="first" aria-labelledby="first-title">
     <div class="wrap section">
-    <h2 id="first-title">Как проходит первая встреча</h2>
+    <div class="first-heading"><h2 id="first-title">Как проходит первая встреча</h2><img class="sticker" src="assets/stickers/notebook.webp" width="440" height="440" alt="" aria-hidden="true" decoding="async" loading="lazy"></div>
     <ol class="steps"><li><h3>Знакомимся</h3><p>Вы рассказываете о&nbsp;том, что сейчас вас беспокоит.</p></li><li><h3>Уточняем запрос</h3><p>Если трудно сформулировать, с&nbsp;чем вы пришли, разберёмся вместе.</p></li><li><h3>Намечаем первый шаг</h3><p>Определяем, над чем стоит работать в&nbsp;первую очередь.</p></li></ol>
     <p class="method">В&nbsp;КПТ мы разбираемся, как связаны мысли, чувства и&nbsp;поступки, и&nbsp;ищем, что можно изменить в&nbsp;привычных реакциях.</p>
     </div>
