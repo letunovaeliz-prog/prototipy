@@ -199,331 +199,306 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <style>
 @font-face{font-family:"PT Serif";src:url(assets/pt-serif.ttf) format("truetype");font-weight:400;font-display:swap;}@font-face{font-family:"Golos Text";src:url(assets/golos-text.ttf) format("truetype");font-weight:400 700;font-display:swap;}
 :root {
-  --bg:#F1F2F8; --paper:#FFFFFF; --ink:#29263D; --muted:#514D65;
-  --line:#D3D7E5; --accent:#5C507B; --hover:#4F436C; --active:#43385D;
-  --tint:#E6EAF5; --dark:#39334F; --light-text:#F0EBF6;
-  --serif:"PT Serif",Georgia,serif; --sans:"Golos Text",Arial,sans-serif;
-  --container:1200px; --gutter:48px; --section:88px; --column-gap:56px;
+  --cream:#F8F1E3;
+  --paper:#FFFCF6;
+  --ink:#142830;
+  --muted:#40535B;
+  --sky:#DDEBF0;
+  --blue:#273FA2;
+  --blue-hover:#192D82;
+  --deep:#15343D;
+  --peach:#F3B59F;
+  --line:#A8B7B8;
+  --display:"Golos Text",Arial,sans-serif;
+  --body:"PT Serif",Georgia,serif;
+  --wrap:1184px;
+  --gutter:clamp(20px,5vw,64px);
+  --space:clamp(58px,8vw,112px);
 }
+
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { margin:0; color:var(--ink); background:var(--bg); font:400 16px/1.6 var(--sans); }
-::selection { color:var(--ink); background:var(--tint); }
-a { color:var(--accent); text-underline-offset:.2em; }
-a:hover { color:var(--hover); }
-:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-.skip { position:absolute; top:8px; left:12px; z-index:2; padding:8px 12px; background:var(--paper); transform:translateY(-160%); }
-.skip:focus { transform:none; }
-.wrap { width:min(var(--container), calc(100% - var(--gutter)*2)); margin-inline:auto; }
-section[id] { scroll-margin-top:24px; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 18px/1.55 var(--body); }
+::selection { background:var(--sky); color:var(--ink); }
 h1,h2,h3,p,figure,dl,dd { margin:0; }
-h1,h2,h3 { font-family:var(--serif); font-weight:400; }
-h1 { font-size:clamp(48px,4.55vw,66px); line-height:1.04; letter-spacing:-.037em; }
-h2 { font-size:clamp(36px,3.8vw,52px); line-height:1.08; letter-spacing:-.032em; text-wrap:balance; }
-h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
-.site-header { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:80px; border-bottom:1px solid var(--line); }
-.brand { color:var(--ink); font:400 25px/1.1 var(--serif); text-decoration:none; }
-.site-header nav { display:flex; gap:30px; }
-.site-header nav a { color:var(--muted); font-size:14px; text-decoration:none; }
-.site-header nav a:hover { text-decoration:underline; }
-.button { display:inline-flex; justify-content:center; align-items:center; min-height:52px; border:1px solid transparent; border-radius:8px; padding:12px 20px; font:600 15px/1.25 var(--sans); text-align:center; text-decoration:none; transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease; }
-.button.small { min-height:44px; padding:9px 16px; }
-.button.primary { color:#FFFFFF; background:var(--accent); }
-.button.primary:hover { color:#FFFFFF; background:var(--hover); }
-.button.primary:active { background:var(--active); }
-.button.outline { color:var(--accent); border-color:var(--accent); }
-.button.outline:hover { background:var(--tint); }
-.button.outline:active { color:#FFFFFF; background:var(--active); }
-.hero { display:grid; grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); align-items:center; gap:var(--column-gap); padding-block:56px 66px; }
-.hero-content { min-width:0; }
-.hero-role { margin-top:21px; font-size:15px; font-weight:600; }
-.hero-interests { margin-top:15px; max-width:55ch; color:var(--muted); font-size:17px; }
-.hero-outcome { margin-top:9px; max-width:55ch; font-size:17px; }
-.mobile-intro,.quick-link { display:none; }
-.formats { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:12px; margin-top:22px; }
-.formats > div { background:var(--tint); border-radius:10px; padding:12px 15px; }
-.formats dt { font-size:14px; font-weight:600; }
-.formats dd { margin-top:2px; color:var(--accent); font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; }
-.formats small { display:block; margin-top:1px; color:var(--muted); font-size:13px; font-weight:400; }
-.hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; margin-top:22px; }
-.text-link { display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:500; }
-.hero-photo { position:relative; isolation:isolate; padding:0 12px 12px 0; }
-.hero-photo::before { content:""; position:absolute; inset:12px 0 0 12px; z-index:-1; background:var(--accent); border-radius:20px; }
-.hero-photo img { display:block; width:100%; height:clamp(410px,37vw,535px); border-radius:20px; object-fit:cover; object-position:50% 43%; }
-.experience { border-block:1px solid var(--line); }
-.experience dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:20px; }
-.experience dl div { display:flex; align-items:baseline; gap:12px; }
-.experience dl div + div { border-left:1px solid var(--line); padding-left:28px; }
-.experience dt { font:400 32px/1.1 var(--serif); }
-.experience dd { color:var(--muted); font-size:15px; }
-.section { padding-block:var(--section); }
-.split { display:grid; grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr); align-items:start; gap:var(--column-gap); }
-.topics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 26px; padding:0; margin:32px 0 0; list-style:none; }
-.topics li { padding-top:14px; border-top:1px solid var(--line); font-size:17px; font-weight:500; }
-.limits { margin-top:28px; border:1px solid var(--line); border-radius:10px; padding:15px 18px; color:var(--muted); }
-.limits strong { color:var(--ink); }
-.teen { position:relative; isolation:isolate; overflow:hidden; background:var(--tint); }
-.scene { position:absolute; inset:0 0 0 auto; overflow:hidden; pointer-events:none; container-type:size; z-index:-1; }
-.scene img { position:absolute; display:block; top:50%; left:50%; height:auto; max-width:none; }
-.scene::after { content:""; position:absolute; inset:0; }
-.hero-screen { position:relative; isolation:isolate; }
-.scene-hero { inset:0; opacity:.2; }
-.scene-hero img { width:100cqh; height:100cqw; object-fit:cover; transform:translate(-50%,-50%) rotate(90deg); }
-.scene-figures { width:55%; }
-.scene-figures img { top:auto; bottom:0; width:max(118cqw,94.56cqh); transform:translate(-50%,27.5%); }
-.scene-figures::after { background:linear-gradient(90deg, #E6EAF5 0%, #E6EAF5ee 24%, #E6EAF5b8 72%, #E6EAF5a8 100%); }
-.scene-armchair { width:60%; }
-.scene-armchair img { width:max(118cqw,118cqh); transform:translate(-49.8%,-47.1%); }
-.scene-armchair::after { background:linear-gradient(90deg, #39334F 0%, #39334Fee 27%, #39334Fcc 72%, #39334Fbd 100%); }
-.teen .section { padding-block:64px; }
-.copy { max-width:62ch; }
-.copy p + p { margin-top:12px; }
-.steps { list-style:none; margin:27px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; counter-reset:meeting; }
-.steps li { min-width:0; overflow-wrap:anywhere; counter-increment:meeting; border-top:1px solid var(--line); padding-top:13px; }
-.steps li::before { content:counter(meeting,decimal-leading-zero); display:block; margin-bottom:8px; color:var(--accent); font-size:14px; font-weight:600; }
-.steps p { margin-top:8px; color:var(--muted); }
-.method { margin-top:24px; max-width:72ch; color:var(--muted); }
-.about { background:var(--paper); }
-.about .split { align-items:center; }
-.about img { display:block; width:100%; height:450px; object-fit:cover; object-position:50% 30%; border-radius:16px; }
-.about h2 { margin-bottom:19px; }
-.profile-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; }
-.education { border-top:1px solid var(--line); }
-.education-track { display:grid; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--line) var(--paper); border:1px solid var(--line); border-radius:14px; background:var(--paper); }
-[data-education-gallery] { min-width:0; }
-.education-card { min-width:0; padding:24px; scroll-snap-align:start; }
-.education-card p { margin-top:8px; color:var(--muted); font-size:14px; }
-.education-meta { display:block; margin-top:2px; }
-.education-document { display:block; width:fit-content; max-width:100%; margin-top:14px; font-size:14px; }
-.education-document img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+h1,h2,h3 { font-family:var(--display); line-height:1.08; font-weight:650; letter-spacing:-.035em; }
+h1 { font-size:clamp(45px,5.35vw,77px); max-width:13ch; }
+h1 span { color:var(--blue); }
+h2 { font-size:clamp(34px,4.35vw,61px); text-wrap:balance; }
+h3 { font-size:clamp(21px,2.2vw,31px); letter-spacing:-.025em; overflow-wrap:anywhere; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { color:var(--blue-hover); }
+:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+.wrap { width:min(var(--wrap),calc(100% - 2 * var(--gutter))); margin-inline:auto; }
+.section { padding-block:var(--space); }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,7vw,108px); align-items:start; }
+.skip { position:absolute; z-index:2; left:12px; top:12px; padding:8px 16px; background:var(--paper); transform:translateY(-180%); }
+.skip:focus { transform:none; }
+
+.header { background:var(--cream); }
+.site-header { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:76px; border-bottom:1px solid var(--line); font-family:var(--display); }
+.brand { color:var(--ink); font-size:21px; font-weight:650; letter-spacing:-.03em; white-space:nowrap; }
+.site-header nav { display:flex; align-items:center; gap:clamp(16px,3vw,42px); }
+.site-header nav a { display:flex; align-items:center; min-height:44px; color:var(--ink); font-size:14px; font-weight:550; }
+.site-header nav a:hover,.text-link:hover,.education-document:hover { color:var(--blue); }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:13px 22px; border:1px solid transparent; border-radius:10px; color:#FFF; background:var(--blue); font:650 15px/1.25 var(--display); text-align:center; cursor:pointer; transition:background-color 160ms ease; }
+.button:hover { background:var(--blue-hover); color:#FFF; }
+.button.light { background:var(--peach); color:var(--ink); }
+.button.light:hover { background:#FFD3C3; }
+.text-link { display:inline-flex; align-items:center; min-height:44px; font:600 15px/1.3 var(--display); }
+
+.hero-screen { position:relative; isolation:isolate; overflow:hidden; background:var(--cream); }
+.hero-backdrop { position:absolute; z-index:-1; inset:0; overflow:hidden; container-type:size; opacity:.14; pointer-events:none; }
+.hero-backdrop img { position:absolute; top:50%; left:50%; width:100cqh; height:100cqw; object-fit:cover; transform:translate(-50%,-50%) rotate(90deg); }
+.hero { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr); gap:clamp(28px,6.5vw,92px); align-items:center; padding-block:clamp(40px,5.4vw,76px); }
+.hero-role { margin-top:20px; font:650 15px/1.4 var(--display); }
+.hero-intro { max-width:46ch; margin-top:10px; color:var(--muted); }
+.experience { display:flex; flex-wrap:wrap; column-gap:clamp(20px,3vw,42px); row-gap:6px; margin:23px 0 0; padding:0; list-style:none; color:var(--ink); font:500 15px/1.45 var(--display); }
+.experience strong { font-size:20px; font-weight:700; }
+.hero-actions { margin-top:24px; }
+.hero-photo img { display:block; width:100%; aspect-ratio:1 / 1.11; height:auto; object-fit:cover; object-position:50% 42%; border-radius:16px; }
+
+.topics-section { background:var(--sky); }
+.topics { list-style:none; margin:0; padding:0; font:550 clamp(17px,2vw,23px)/1.3 var(--display); }
+.topics li { padding:12px 0; border-bottom:1px solid var(--line); }
+.topics li:first-child { padding-top:0; }
+.limits { margin-top:20px; color:var(--muted); }
+.teen { background:var(--deep); color:var(--paper); }
+.teen .split { align-items:center; }
+.teen h2 { max-width:13ch; }
+.teen h2 span { color:var(--peach); }
+.teen p { max-width:49ch; color:#EDF4F2; }
+.teen .button { margin-top:24px; }
+.teen :focus-visible { outline-color:var(--peach); }
+.teen-photo { position:relative; width:100%; max-width:520px; justify-self:end; aspect-ratio:1.21; overflow:hidden; border-radius:16px; }
+.teen-photo img { position:absolute; left:50%; top:48.8%; width:112%; height:auto; transform:translate(-50%,-50%); }
+.copy p { margin-top:13px; }
+
+.first h2 { max-width:22ch; }
+.steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,4vw,56px); margin:34px 0 0; padding:0; list-style:none; counter-reset:meeting; }
+.steps li { min-width:0; border-top:1px solid var(--line); padding-top:14px; counter-increment:meeting; }
+.steps li::before { display:block; content:counter(meeting,decimal-leading-zero); margin-bottom:10px; color:var(--blue); font:650 16px/1.2 var(--display); }
+.steps p { margin-top:8px; color:var(--muted); overflow-wrap:break-word; }
+.method { max-width:65ch; margin-top:25px; color:var(--muted); }
+.about { background:var(--cream); }
+.about .split { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center; }
+.about img { display:block; width:100%; max-width:460px; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 33%; border-radius:16px; }
+.about p { max-width:57ch; }
+.about .text-link { margin-top:10px; }
+
+.education { text-align:center; }
+[data-education-gallery] { max-width:820px; margin:25px auto 0; }
+.education-track { display:grid; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--line) var(--paper); }
+.education-card { min-width:0; padding:6px 8px 14px; scroll-snap-align:start; }
+.education-card h3 { margin-top:8px; }
+.education-card p { margin-top:7px; color:var(--muted); font-size:16px; }
+.education-meta { display:block; }
+.education-kind { color:var(--ink); }
+.education-document { display:block; margin-inline:auto; max-width:700px; font:600 14px/1.35 var(--display); }
+.education-document img { display:block; width:100%; height:auto; aspect-ratio:1.41; object-fit:contain; }
 .education-document span { display:inline-flex; align-items:center; min-height:44px; }
-.education-kind { color:var(--accent); font-size:14px; font-weight:600; }
-.education-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+.education-controls { display:flex; justify-content:center; align-items:center; gap:13px; margin-top:12px; font-family:var(--display); }
 .education-controls[hidden] { display:none; }
-.education-controls .button { background:transparent; cursor:pointer; }
-.education-controls .button:hover { background:var(--tint); }
-.education-controls .button[aria-disabled=true] { opacity:.48; cursor:default; background:transparent; }
-.education-count { margin-inline:4px; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
-@media (max-width:599px) {
-  .education-card { padding:17px; }
-}
-.faq { border-top:1px solid var(--line); }
+.education-controls .button { min-height:44px; padding:8px 13px; color:var(--blue); background:transparent; border-color:var(--blue); }
+.education-controls .button:hover { background:var(--sky); }
+.education-controls .button[aria-disabled=true] { opacity:.58; cursor:default; background:transparent; }
+.education-count { min-width:42px; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+
+.booking { background:var(--sky); }
+.booking .split { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+.booking-photo { position:relative; overflow:hidden; max-width:450px; aspect-ratio:1.75; margin-top:25px; border-radius:16px; }
+.booking-photo img { position:absolute; left:50%; top:50%; width:110%; height:auto; transform:translate(-50%,-47%); }
+.offer-list { margin:0; }
+.offer-list > div { display:flex; align-items:center; justify-content:space-between; gap:10px 22px; padding:18px 0; border-bottom:1px solid var(--line); }
+.offer-list > div:first-child { border-top:1px solid var(--line); }
+.offer-list dt { font:650 clamp(18px,2.1vw,28px)/1.15 var(--display); letter-spacing:-.025em; }
+.offer-list dt span { display:block; margin-top:4px; color:var(--muted); font:400 16px/1.35 var(--body); letter-spacing:normal; }
+.offer-list dd { text-align:right; font:650 clamp(20px,2.4vw,32px)/1.1 var(--display); }
+.offer-list dd span { display:block; margin-top:5px; color:var(--muted); font:400 16px/1.35 var(--body); }
+.booking p { margin-top:18px; max-width:39ch; }
+.booking-actions { margin-top:18px; }
+
 .faq details { border-bottom:1px solid var(--line); }
 .faq details:first-child { border-top:1px solid var(--line); }
-.faq summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:54px; padding:10px 0; font-weight:600; }
+.faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:54px; padding:13px 0; font:600 16px/1.35 var(--display); list-style:none; cursor:pointer; }
 .faq summary::-webkit-details-marker { display:none; }
-.faq summary::after { content:""; width:9px; height:9px; margin-right:4px; flex:none; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.faq summary::after { content:""; width:8px; height:8px; margin-right:4px; flex:none; border:solid var(--blue); border-width:0 2px 2px 0; transform:rotate(45deg); }
 .faq details[open] summary::after { transform:rotate(225deg); }
 .faq details p { padding:0 20px 14px 0; color:var(--muted); }
-.booking { position:relative; isolation:isolate; overflow:hidden; color:#FFFFFF; background:var(--dark); border-radius:20px; padding:48px; }
-.booking h2 { margin-bottom:15px; }
-.booking p { color:var(--light-text); }
-.booking .price { margin-bottom:10px; font-size:16px; }
-.booking .price strong { color:#FFFFFF; font-size:19px; font-variant-numeric:tabular-nums; }
-.booking-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:19px; }
-.booking .button.light { background:var(--tint); color:var(--dark); }
-.booking .button.light:hover { background:#FFFFFF; }
-.booking .button.light:active { background:#D7DBEC; }
-.booking .button.outline { color:#FFFFFF; border-color:#C5BDDA; }
-.booking .button.outline:hover { background:#514765; }
-.booking .button.outline:active { background:#302944; }
-.booking :focus-visible { outline-color:#E6E2F8; }
-.footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-block:18px 26px; border-top:1px solid var(--line); font-size:14px; }
+.footer { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:4px 18px; padding-block:18px; border-top:1px solid var(--line); color:var(--muted); font:500 13px/1.4 var(--display); }
 .footer-links { display:flex; flex-wrap:wrap; gap:0 16px; }
-@media (max-width:1099px) { :root { --gutter:32px; --column-gap:36px; --section:72px; } }
-@media (max-width:799px) {
-  :root { --gutter:24px; --column-gap:24px; --section:64px; }
-  .site-header nav { display:none; }
-  .hero { grid-template-columns:1fr; padding-block:39px 44px; }
-  .hero-photo { max-width:500px; }
-  .hero-photo img { height:auto; aspect-ratio:1.07; }
-  .split { grid-template-columns:1fr; }
-  .topics { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .steps { grid-template-columns:minmax(0,1fr); gap:16px; margin-top:20px; }
-  .about img { max-width:500px; height:390px; }
-  .booking { padding:32px; }
-  .scene-figures, .scene-armchair { width:100%; }
-  .scene-figures::after { background:linear-gradient(180deg, #E6EAF5 0%, #E6EAF5ef 36%, #E6EAF5ce 68%, #E6EAF5b3 100%); }
-  .scene-armchair::after { background:linear-gradient(180deg, #39334F 0%, #39334Fec 38%, #39334Fcc 72%, #39334FC4 100%); }
+.footer a { display:inline-flex; align-items:center; min-height:44px; }
+
+@media (max-width:850px) {
+  .steps { grid-template-columns:1fr; }
+  .steps li { display:grid; grid-template-columns:2.1rem minmax(0,1fr); align-items:baseline; }
+  .steps li::before { margin:0; }
+  .steps p { grid-column:2; }
 }
-@media (max-width:479px) {
-  :root { --gutter:20px; --section:52px; }
-  h2 { font-size:34px; }
-  h3 { font-size:25px; }
-  .brand { font-size:21px; }
-  .hero-role { margin-top:15px; font-size:14px; }
-  .hero-interests,.hero-outcome { font-size:16px; }
-  .formats { margin-top:17px; gap:8px; }
-  .formats > div { padding:9px 10px; }
-  .formats dd { font-size:15px; }
-  .formats small { font-size:12px; }
-  .experience dl { padding-block:15px; }
-  .experience dl div { display:grid; gap:4px; }
-  .experience dl div + div { padding-left:14px; }
-  .experience dt { font-size:28px; }
-  .experience dd { font-size:13px; }
-  .topics { margin-top:22px; gap:12px; }
-  .topics li { font-size:15px; }
-  .teen .section { padding-block:42px; }
-  .about img { height:300px; }
-  .booking { padding:22px; border-radius:14px; }
+@media (max-width:700px) {
+  body { font-size:17px; }
+  .site-header { align-items:flex-start; flex-direction:column; gap:0; min-height:0; padding-top:11px; }
+  .site-header nav { flex-wrap:wrap; column-gap:18px; }
+  .site-header nav a { font-size:13px; }
+  .brand { display:flex; align-items:center; min-height:31px; font-size:19px; }
+  .split,.about .split,.booking .split { grid-template-columns:minmax(0,1fr); }
+  .hero { grid-template-columns:minmax(0,1fr); gap:25px; padding-block:30px 40px; }
+  .hero h1 { font-size:clamp(34px,8.4vw,56px); max-width:15ch; }
+  .hero-role { margin-top:13px; }
+  .hero-intro { margin-top:8px; }
+  .experience { margin-top:16px; font-size:13px; }
+  .experience strong { font-size:17px; }
+  .hero-actions { margin-top:18px; }
+  .hero-photo img { aspect-ratio:1.4; max-height:420px; object-position:50% 28%; }
+  .teen-photo { justify-self:start; }
+  .booking-photo { display:none; }
+  .education-card { padding-inline:3px; }
 }
-@media (max-width:599px) {
-  html { scroll-padding-top:64px; }
-  .skip { z-index:3; }
-  .wrap { max-width:408px; }
-  .site-header { position:sticky; top:0; z-index:2; width:100%; max-width:none; min-height:64px; padding-inline:max(var(--gutter), calc((100% - 408px) / 2)); background:var(--bg); gap:12px; }
-  .brand { display:inline-flex; align-items:center; min-height:44px; }
-  .site-header .outline { border-radius:12px; }
-  .hero { display:flex; flex-direction:column; align-items:stretch; gap:0; padding-block:24px 37px; text-align:center; }
-  .hero-content { display:contents; }
-  .hero-photo { order:-3; width:98px; max-width:none; align-self:center; padding:0 6px 6px 0; }
-  .hero-photo::before { inset:6px 0 0 6px; border-radius:20px; }
-  .hero-photo img { height:auto; aspect-ratio:1; border-radius:20px; object-position:50% 40%; }
-  .hero-role { order:-2; margin-top:12px; font-size:14px; }
-  .hero h1 { order:-1; margin:9px auto 0; max-width:17ch; font-size:clamp(29px,8.35vw,41px); line-height:1.04; text-wrap:balance; }
-  .hero-interests,.hero-outcome { display:none; }
-  .mobile-intro { display:block; margin:12px auto 0; max-width:39ch; color:var(--muted); font-size:16px; }
-  .formats { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:17px; text-align:left; }
-  .formats > div { border-radius:12px; }
-  .hero-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:15px; }
-  .hero-actions .primary { width:100%; min-height:54px; border-radius:14px; }
-  .hero-actions .text-link,.hero-actions .quick-link { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); font-size:15px; font-weight:500; text-decoration:none; }
-  .hero-actions .text-link:hover,.hero-actions .quick-link:hover { background:var(--tint); }
-  .booking-actions { display:grid; grid-template-columns:minmax(0,1fr); }
-  .booking-actions .button { border-radius:12px; }
-  .footer { align-items:center; }
-  .footer a { display:inline-flex; align-items:center; min-height:44px; }
+@media (max-width:520px) {
+  .site-header nav .nav-about { display:none; }
 }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .button { transition:none; }
+}
 </style>
 </head>
 <body id="top">
-<a class="skip" href="#main">К содержанию</a>
-<header class="wrap site-header">
-  <a class="brand" href="#top">Юлия Яровая</a>
-  <nav aria-label="Разделы сайта"><a href="#topics">С чем работаю</a><a href="#first">Первая встреча</a><a href="#about">Обо мне</a></nav>
-  <a class="button small outline" href="#booking">Записаться</a>
+<a class="skip" href="#main">К&nbsp;содержанию</a>
+<header class="header">
+  <div class="wrap site-header">
+    <a class="brand" href="#top">Юлия Яровая</a>
+    <nav aria-label="Разделы сайта">
+      <a class="nav-about" href="#about">Обо мне</a>
+      <a href="#first">Как проходит первая встреча</a>
+      <a href="#booking">Форматы работы</a>
+    </nav>
+  </div>
 </header>
 <main id="main">
   <section class="hero-screen" aria-labelledby="hero">
-    <div class="scene scene-hero" aria-hidden="true"><img src="assets/hero-threads.jpg" width="750" height="1108" alt=""></div>
+    <div class="hero-backdrop" aria-hidden="true"><img src="assets/hero-threads.jpg" width="750" height="1108" alt=""></div>
     <div class="wrap hero">
       <div class="hero-content">
-        <h1 id="hero">Разберёмся, что вас беспокоит и с чего начать</h1>
-        <p class="hero-role">Юлия Яровая · клинический психолог · КПТ</p>
-        <p class="hero-interests">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, начнём с того, что сейчас мешает больше всего.</p>
-        <p class="hero-outcome">На первой консультации обсудим вашу ситуацию и определим, над чем работать в первую очередь. Принимаю взрослых и подростков 15–18 лет.</p>
-        <p class="mobile-intro">Если вас беспокоят тревога, перемены в жизни или трудности с близкими, на первой встрече обсудим вашу ситуацию и решим, с чего начать.</p>
-        <dl class="formats">
-          <div><dt>Онлайн</dt><dd>3&nbsp;500&nbsp;₽ · 50 мин</dd></div>
-          <div><dt>Очно в Москве</dt><dd>4&nbsp;000&nbsp;₽ · 55 мин</dd><small>м. «Славянский бульвар»</small></div>
-        </dl>
-        <div class="hero-actions"><a class="button primary" href="#booking">Записаться на консультацию</a><a class="text-link" href="#first">Как проходит первая встреча</a><a class="quick-link" href="#teens">Запись подростков 15–18 лет</a><a class="quick-link" href="#about">Обо мне и образовании</a></div>
+        <h1 id="hero">Разберёмся, что вас тревожит, <span>и&nbsp;наметим план&nbsp;работы</span></h1>
+        <p class="hero-role">Клинический психолог · КПТ</p>
+        <p class="hero-intro">Если вы переживаете перемены, тревогу или трудности в&nbsp;отношениях, на&nbsp;первой консультации обсудим вашу ситуацию и&nbsp;определим, над чем работать в&nbsp;первую очередь.</p>
+        <ul class="experience" aria-label="Опыт работы">
+          <li><strong>14&nbsp;лет</strong> в&nbsp;психологии</li>
+          <li><strong>8&nbsp;лет</strong> непрерывной практики</li>
+        </ul>
+        <div class="hero-actions"><a class="button" href="#booking">Записаться на&nbsp;консультацию</a></div>
       </div>
-      <figure class="hero-photo"><img src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Юлия Яровая" fetchpriority="high"></figure>
+      <figure class="hero-photo"><img src="assets/yuliya-portrait.jpg" width="1254" height="1254" alt="Портрет Юлии Яровой" fetchpriority="high"></figure>
     </div>
   </section>
-  <div class="experience"><dl class="wrap"><div><dt>14 лет</dt><dd>в психологии</dd></div><div><dt>8 лет</dt><dd>непрерывной практики</dd></div></dl></div>
-  <section class="wrap section" id="topics" aria-labelledby="topics-title">
-    <h2 id="topics-title">С чем ко мне обращаются</h2>
-    <ul class="topics"><li>Тревога, страхи и панические атаки</li><li>Сомнения в себе и самооценка</li><li>Трудности в отношениях с близкими</li><li>Выгорание и апатия</li><li>Депрессивные состояния</li><li>Жизненные перемены и кризисы</li><li>Сложности с пониманием эмоций</li></ul>
-    <p class="limits"><strong>Границы моей практики.</strong> Я не работаю с зависимостями и не беру расстройства пищевого поведения как основной запрос.</p>
+  <section class="topics-section" id="topics" aria-labelledby="topics-title">
+    <div class="wrap section split">
+      <div><h2 id="topics-title">С&nbsp;чем ко&nbsp;мне обращаются</h2>
+        <p class="limits">Я не работаю с&nbsp;зависимостями и&nbsp;не беру расстройства пищевого поведения как основной запрос.</p>
+      </div>
+      <ul class="topics"><li>Тревога, страхи и&nbsp;панические атаки</li><li>Сомнения в&nbsp;себе и&nbsp;самооценка</li><li>Трудности в&nbsp;отношениях с&nbsp;близкими</li><li>Выгорание и&nbsp;апатия</li><li>Депрессивные состояния</li><li>Жизненные перемены и&nbsp;кризисы</li><li>Сложности с&nbsp;пониманием эмоций</li></ul>
+    </div>
   </section>
   <section class="teen" id="teens" aria-labelledby="teens-title">
-    <div class="scene scene-figures" aria-hidden="true"><img src="assets/wooden-figures.jpg" width="590" height="1280" alt="" loading="lazy"></div>
     <div class="wrap section split">
-    <h2 id="teens-title">Консультации для подростков 15–18 лет</h2>
-    <div class="copy"><p>Записаться может сам подросток или родитель. Перед началом работы с несовершеннолетним нужно подписать согласие на психологическую работу. Участие родителя обсуждаем по ситуации.</p><p>Стоимость и длительность такие же, как для взрослых.</p></div>
-  </div></section>
-  <section class="wrap section" id="first" aria-labelledby="first-title">
+      <div class="copy">
+        <h2 id="teens-title">Консультации для подростков <span>15–18&nbsp;лет</span></h2>
+        <p>Записаться может сам подросток или родитель. Перед началом работы с&nbsp;несовершеннолетним нужно подписать согласие на&nbsp;психологическую работу. Участие родителя обсуждаем по&nbsp;ситуации.</p>
+        <p>Стоимость и&nbsp;длительность такие же, как для взрослых.</p>
+        <a class="button light" href="#booking">Записаться на&nbsp;консультацию</a>
+      </div>
+      <figure class="teen-photo" aria-hidden="true"><img src="assets/wooden-figures.jpg" width="590" height="1280" alt="" loading="lazy"></figure>
+    </div>
+  </section>
+  <section class="wrap section first" id="first" aria-labelledby="first-title">
     <h2 id="first-title">Как проходит первая встреча</h2>
-    <ol class="steps"><li><h3>Знакомимся</h3><p>Вы рассказываете о том, что сейчас вас беспокоит.</p></li><li><h3>Уточняем запрос</h3><p>Если трудно сформулировать, с чем вы пришли, разберёмся вместе.</p></li><li><h3>Намечаем первый шаг</h3><p>Определяем, над чем стоит работать в первую очередь.</p></li></ol>
-    <p class="method">В КПТ мы разбираемся, как связаны мысли, чувства и поступки, и ищем, что можно изменить в привычных реакциях.</p>
+    <ol class="steps"><li><h3>Знакомимся</h3><p>Вы рассказываете о&nbsp;том, что сейчас вас беспокоит.</p></li><li><h3>Уточняем запрос</h3><p>Если трудно сформулировать, с&nbsp;чем вы пришли, разберёмся вместе.</p></li><li><h3>Намечаем первый шаг</h3><p>Определяем, над чем стоит работать в&nbsp;первую очередь.</p></li></ol>
+    <p class="method">В&nbsp;КПТ мы разбираемся, как связаны мысли, чувства и&nbsp;поступки, и&nbsp;ищем, что можно изменить в&nbsp;привычных реакциях.</p>
   </section>
   <section class="about" id="about" aria-labelledby="about-title"><div class="wrap section split">
     <img src="assets/yuliya-outdoors.jpg" width="600" height="800" alt="Юлия Яровая на улице" loading="lazy">
-    <div class="copy"><h2 id="about-title">Юлия Яровая</h2>
-      <p>Клинический психолог и психолог-педагог. Получила высшее образование в Национальном институте имени Екатерины Великой и прошла обучение по когнитивно-поведенческой терапии.</p>
-      <p>Соблюдаю профессиональные этические нормы и конфиденциальность. Регулярно прохожу супервизию и нахожусь в личной терапии.</p>
-      <div class="profile-links"><a class="text-link" href="#education">Образование</a></div>
+    <div class="copy"><h2 id="about-title">Обо мне</h2>
+      <p>Клинический психолог и&nbsp;психолог-педагог. Получила высшее образование в&nbsp;Национальном институте имени Екатерины Великой и&nbsp;прошла обучение по&nbsp;когнитивно-поведенческой терапии.</p>
+      <p>Соблюдаю профессиональные этические нормы и&nbsp;конфиденциальность. Регулярно прохожу супервизию и&nbsp;нахожусь в&nbsp;личной терапии.</p>
+      <a class="text-link" href="#education">Смотреть дипломы и&nbsp;сертификаты</a>
     </div>
   </div></section>
-  <section class="education" id="education" aria-labelledby="education-title"><div class="wrap section split">
-    <h2 id="education-title">Образование</h2>
+  <section class="education" id="education" aria-labelledby="education-title"><div class="wrap section">
+    <h2 id="education-title">Дипломы и&nbsp;сертификаты</h2>
     <div data-education-gallery>
       <div class="education-track" id="education-track" tabindex="0" role="group" aria-label="Карусель дипломов и сертификатов">
         <article class="education-card">
-          <h3>Психолого-педагогическое образование</h3>
-          <p><span class="education-kind">Диплом бакалавра</span> <span class="education-meta">Национальный институт имени Екатерины Великой · 2015</span></p>
           <a class="education-document" href="assets/education/bachelor.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Психолого-педагогическое образование (в новой вкладке)">
             <img src="assets/education/bachelor.webp" width="1800" height="1272" alt="" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>Психолого-педагогическое образование</h3>
+          <p><span class="education-kind">Диплом бакалавра</span> <span class="education-meta">Национальный институт имени Екатерины Великой · 2015</span></p>
         </article>
         <article class="education-card">
-          <h3>Когнитивно-поведенческая терапия (КПТ): полный курс</h3>
-          <p><span class="education-kind">Диплом о профпереподготовке</span> <span class="education-meta">Академия современной психологии · 2024</span></p>
           <a class="education-document" href="assets/education/cbt-diploma.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Когнитивно-поведенческая терапия (КПТ): полный курс (в новой вкладке)">
             <img src="assets/education/cbt-diploma.webp" width="1800" height="1278" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>Когнитивно-поведенческая терапия (КПТ): полный курс</h3>
+          <p><span class="education-kind">Диплом о&nbsp;профпереподготовке</span> <span class="education-meta">Академия современной психологии · 2024</span></p>
         </article>
         <article class="education-card">
-          <h3>Детская и подростковая психотерапия</h3>
-          <p><span class="education-kind">Удостоверение о повышении квалификации</span> <span class="education-meta">НАДПО · 160 часов · 2025</span></p>
           <a class="education-document" href="assets/education/child-adolescent.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Детская и подростковая психотерапия (в новой вкладке)">
             <img src="assets/education/child-adolescent.webp" width="1800" height="1289" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>Детская и&nbsp;подростковая психотерапия</h3>
+          <p><span class="education-kind">Удостоверение о&nbsp;повышении квалификации</span> <span class="education-meta">НАДПО · 160 часов · 2025</span></p>
         </article>
         <article class="education-card">
-          <h3>Актуальные проблемы психологического консультирования</h3>
-          <p><span class="education-kind">Удостоверение о повышении квалификации</span> <span class="education-meta">Институт современных психологических технологий · 184 ак. часа · 2018</span></p>
           <a class="education-document" href="assets/education/counseling.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Актуальные проблемы психологического консультирования (в новой вкладке)">
             <img src="assets/education/counseling.webp" width="1800" height="1256" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>Актуальные проблемы психологического консультирования</h3>
+          <p><span class="education-kind">Удостоверение о&nbsp;повышении квалификации</span> <span class="education-meta">Институт современных психологических технологий · 184 ак. часа · 2018</span></p>
         </article>
         <article class="education-card">
-          <h3>Психическое здоровье и образ жизни: современные подходы</h3>
-          <p><span class="education-kind">Удостоверение о повышении квалификации</span> <span class="education-meta">МГИМО МИД России · 16 часов · 2023</span></p>
           <a class="education-document" href="assets/education/mental-health.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Психическое здоровье и образ жизни: современные подходы (в новой вкладке)">
             <img src="assets/education/mental-health.webp" width="1800" height="1300" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>Психическое здоровье и&nbsp;образ жизни: современные подходы</h3>
+          <p><span class="education-kind">Удостоверение о&nbsp;повышении квалификации</span> <span class="education-meta">МГИМО МИД России · 16 часов · 2023</span></p>
         </article>
         <article class="education-card">
-          <h3>День знаний КПТ</h3>
-          <p><span class="education-kind">Сертификат участника конференции</span> <span class="education-meta">Ассоциация когнитивно-поведенческой психотерапии · 2024</span></p>
           <a class="education-document" href="assets/education/cbt-knowledge-day.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: День знаний КПТ (в новой вкладке)">
             <img src="assets/education/cbt-knowledge-day.webp" width="1280" height="902" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>День знаний КПТ</h3>
+          <p><span class="education-kind">Сертификат участника конференции</span> <span class="education-meta">Ассоциация когнитивно-поведенческой психотерапии · 2024</span></p>
         </article>
         <article class="education-card">
-          <h3>Суицидология: актуальные проблемы, вызовы и современные решения</h3>
-          <p><span class="education-kind">Сертификат участника конференции</span> <span class="education-meta">Ассоциация когнитивно-поведенческой психотерапии · 2023</span></p>
           <a class="education-document" href="assets/education/suicidology-conference.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Суицидология: актуальные проблемы, вызовы и современные решения (в новой вкладке)">
             <img src="assets/education/suicidology-conference.webp" width="1280" height="902" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>Суицидология: актуальные проблемы, вызовы и&nbsp;современные решения</h3>
+          <p><span class="education-kind">Сертификат участника конференции</span> <span class="education-meta">Ассоциация когнитивно-поведенческой психотерапии · 2023</span></p>
         </article>
         <article class="education-card">
-          <h3>Школа ППЧ</h3>
-          <p><span class="education-kind">Сертификат о прохождении курса</span> <span class="education-meta">Психология по-человечески · 68 ак. часов · 2023</span></p>
           <a class="education-document" href="assets/education/ppch-course.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: Школа ППЧ (в новой вкладке)">
             <img src="assets/education/ppch-course.webp" width="800" height="566" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>Школа ППЧ</h3>
+          <p><span class="education-kind">Сертификат о&nbsp;прохождении курса</span> <span class="education-meta">Психология по-человечески · 68 ак. часов · 2023</span></p>
         </article>
         <article class="education-card">
-          <h3>КПТ: теория и основные техники</h3>
-          <p><span class="education-kind">Сертификат участника вебинара</span> <span class="education-meta">НАДПО · 2022</span></p>
           <a class="education-document" href="assets/education/cbt-webinar.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть документ: КПТ: теория и основные техники (в новой вкладке)">
             <img src="assets/education/cbt-webinar.webp" width="1280" height="888" alt="" loading="lazy" decoding="async">
             <span>Открыть крупнее</span>
           </a>
+          <h3>КПТ: теория и&nbsp;основные техники</h3>
+          <p><span class="education-kind">Сертификат участника вебинара</span> <span class="education-meta">НАДПО · 2022</span></p>
         </article>
       </div>
       <div class="education-controls" hidden>
@@ -533,23 +508,32 @@ h3 { font-size:28px; line-height:1.18; letter-spacing:-.018em; }
       </div>
     </div>
   </div></section>
-  <section class="faq" aria-labelledby="faq-title"><div class="wrap section split">
+  <section class="booking" id="booking" aria-labelledby="booking-title">
+    <div class="wrap section split">
+      <div>
+        <h2 id="booking-title">Форматы работы</h2>
+        <figure class="booking-photo" aria-hidden="true"><img src="assets/armchair.jpg" width="590" height="1280" alt="" loading="lazy"></figure>
+      </div>
+      <div>
+        <dl class="offer-list">
+          <div><dt>Онлайн<span>Яндекс Телемост</span></dt><dd>3&nbsp;500&nbsp;₽<span>50&nbsp;минут</span></dd></div>
+          <div><dt>Очно&nbsp;в&nbsp;Москве<span>м. «Славянский бульвар»</span></dt><dd>4&nbsp;000&nbsp;₽<span>55&nbsp;минут</span></dd></div>
+        </dl>
+        <p>Время встречи согласуем в&nbsp;Telegram.</p>
+        <div class="booking-actions"><a class="button" href="https://t.me/psyhotolerant" target="_blank" rel="noopener noreferrer">Записаться в&nbsp;Telegram</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap section split">
     <h2 id="faq-title">Частые вопросы</h2>
     <div>
-      <details><summary>Где проходит онлайн-консультация?</summary><p>В Яндекс Телемосте. Время встречи согласуем в Telegram.</p></details>
-      <details><summary>Как оплатить консультацию?</summary><p>Оплату переводом на карту согласуем при записи.</p></details>
-      <details><summary>Как отменить встречу?</summary><p>Бесплатная отмена возможна за 24 часа или раньше. Условия поздней отмены и переноса обсуждаем при записи.</p></details>
-      <details><summary>Консультация конфиденциальна?</summary><p>Я соблюдаю конфиденциальность и профессиональные этические нормы.</p></details>
+      <details><summary>Где проходит онлайн-консультация?</summary><p>В&nbsp;Яндекс Телемосте. Время встречи согласуем в&nbsp;Telegram.</p></details>
+      <details><summary>Как оплатить консультацию?</summary><p>Оплату переводом на&nbsp;карту согласуем при записи.</p></details>
+      <details><summary>Как отменить встречу?</summary><p>Бесплатная отмена возможна за&nbsp;24 часа или раньше. Условия поздней отмены и&nbsp;переноса обсуждаем при записи.</p></details>
+      <details><summary>Консультация конфиденциальна?</summary><p>Я соблюдаю конфиденциальность и&nbsp;профессиональные этические нормы.</p></details>
     </div>
   </div></section>
-  <section class="wrap section" id="booking" aria-labelledby="booking-title"><div class="booking split">
-    <div class="scene scene-armchair" aria-hidden="true"><img src="assets/armchair.jpg" width="590" height="1280" alt="" loading="lazy"></div>
-    <div><h2 id="booking-title">Записаться на консультацию</h2><p>Напишите в Telegram. Договоримся о формате консультации и удобном времени.</p></div>
-    <div>
-      <p class="price"><strong>3&nbsp;500&nbsp;₽</strong> · онлайн, 50 минут</p><p class="price"><strong>4&nbsp;000&nbsp;₽</strong> · очно, 55 минут<br>м. «Славянский бульвар»</p>
-      <div class="booking-actions"><a class="button light" href="https://t.me/psyhotolerant" target="_blank" rel="noopener noreferrer">Записаться в Telegram</a></div>
-    </div>
-  </div></section>
+
 </main>
 <footer class="wrap footer"><span>Яровая Юлия Игоревна · самозанятая · ИНН 502805702810</span><nav class="footer-links" aria-label="Информация о консультациях"><a href="privacy.html">Персональные данные</a><a href="terms.html">Условия консультаций</a><a href="#top">Наверх</a></nav></footer>
 <script>
