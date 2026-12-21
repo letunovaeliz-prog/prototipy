@@ -17,7 +17,7 @@
 <a class="skip" href="#main">К основному содержанию</a>
 <header class="header dark">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><img src="assets/images/club-mark.jpg" width="56" height="56" alt=""><span>Кручу Вёсла</span></a>
+    <a class="brand" href="index.html"><img src="assets/images/club-mark.jpg" width="56" height="56" alt=""><span>Кручу Вёсла</span><span class="brand-caption">гребной клуб</span></a>
     <nav class="desktop-nav" aria-label="Основное меню"><a href="sshor/index.html">СШОР</a><a href="amateurs/index.html">Любителям</a><a href="corporate/index.html">Корпоративы</a><a href="index.html#contacts">Контакты</a><a href="community/index.html">Community</a></nav>
     <details class="mobile-nav"><summary>Меню</summary><nav aria-label="Основное меню"><a href="sshor/index.html">СШОР</a><a href="amateurs/index.html">Любителям</a><a href="corporate/index.html">Корпоративы</a><a href="index.html#contacts">Контакты</a><a href="community/index.html">Community</a></nav></details>
   </div>
@@ -27,11 +27,11 @@
 <section class="hero" aria-labelledby="home-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1 id="home-title"><span>Начните грести</span> <span>с тренером <em>в Крылатском</em></span></h1>
-      <p class="lead">Академическая гребля для взрослых с нуля. Индивидуальное занятие около 90&nbsp;минут — 3&#8239;500&nbsp;₽. В СШОР принимаем детей с 9&nbsp;лет круглый год.</p>
+      <h1 id="home-title"><span>Москва</span> <em>Крылатское</em></h1>
+      <p class="lead">Гребной спорт — это баланс между телом и душой. В одном движении работают ноги, корпус и руки, развивается выносливость, а ритм гребли помогает отвлечься от повседневной суеты.</p>
       <div class="actions">
-        <a class="button button--primary" href="amateurs/index.html?program=%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9%20%D0%B3%D1%80%D0%B5%D0%B1%D0%BE%D0%BA#adult-contact">Записаться на «Первый гребок»</a>
-        <a class="button button--outline" href="sshor/index.html#enroll">Узнать о наборе детей</a>
+        <a class="button button--primary" href="amateurs/index.html?program=%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9%20%D0%B3%D1%80%D0%B5%D0%B1%D0%BE%D0%BA#adult-contact" data-booking-trigger aria-haspopup="dialog">Записаться на свой «первый гребок»</a>
+        <a class="button button--outline" href="sshor/index.html#enroll">Узнать о наборе детей в спортивную школу</a>
       </div>
     </div>
     <figure class="hero-media">
@@ -39,6 +39,21 @@
     </figure>
   </div>
 </section>
+<dialog class="booking-dialog" id="first-stroke-booking" aria-labelledby="booking-title">
+  <button class="booking-close" type="button" aria-label="Закрыть форму" data-booking-close>&times;</button>
+  <h2 id="booking-title">Первый гребок</h2>
+  <p>Оставьте контактные данные для записи на индивидуальную тренировку.</p>
+  <form method="dialog" class="booking-form">
+    <label for="booking-surname">Фамилия</label>
+    <input id="booking-surname" name="surname" autocomplete="family-name" required>
+    <label for="booking-name">Имя</label>
+    <input id="booking-name" name="name" autocomplete="given-name" required>
+    <label for="booking-phone">Телефон для связи</label>
+    <input id="booking-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?(?:[\s\(\)\-]*[0-9]){7,15}[\s\(\)\-]*" placeholder="+7 (___) ___-__-__" required>
+    <button type="submit" class="button button--primary">Записаться</button>
+    <p class="booking-note" role="status" aria-live="polite"><span data-booking-status>Форма для предпросмотра.</span> Для записи сейчас позвоните <a href="tel:+79263921230">+7 926 392-12-30</a>.</p>
+  </form>
+</dialog>
 <div class="location-band">
   <div class="wrap location-band__inner">
     <p>Гребной канал<span aria-hidden="true"> / </span><span class="sr-only">, </span>Крылатское</p>

@@ -43,3 +43,23 @@ if (schoolSteps.length && "IntersectionObserver" in window && matchMedia("(prefe
     reveal.observe(step);
   });
 }
+
+const bookingTrigger = document.querySelector("[data-booking-trigger]");
+const bookingDialog = document.querySelector("#first-stroke-booking");
+
+if (bookingTrigger && bookingDialog && typeof bookingDialog.showModal === "function") {
+  bookingTrigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    bookingDialog.showModal();
+  });
+
+  bookingDialog.querySelector("[data-booking-close]").addEventListener("click", () => bookingDialog.close());
+
+  bookingDialog.querySelector("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    bookingDialog.querySelector("[data-booking-status]").textContent =
+      "Поля заполнены. Отправка заявки будет доступна после подключения формы.";
+  });
+
+  bookingDialog.addEventListener("close", () => bookingTrigger.focus());
+}

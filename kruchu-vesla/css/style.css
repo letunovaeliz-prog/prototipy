@@ -92,7 +92,13 @@ address { font-style: normal; }
 .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-block-size: 63px; }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { inline-size: 44px; border-radius: 50%; }
-.brand span { font: 700 1.3125rem/1.2 var(--display); text-transform: uppercase; }
+.brand > span:first-of-type { font: 700 1.3125rem/1.2 var(--display); text-transform: uppercase; white-space: nowrap; }
+.brand-caption {
+  color: var(--gold);
+  font: 400 1.5rem/1 "Marck Script", cursive;
+  transform: rotate(-8deg);
+  white-space: nowrap;
+}
 .desktop-nav { display: flex; gap: 24px; }
 .header nav a { display: flex; align-items: center; min-block-size: 44px; padding-block: 8px; text-decoration: none; font-size: .9375rem; font-weight: 600; }
 .header nav a[aria-current="page"] { color: var(--gold); }
@@ -117,6 +123,48 @@ address { font-style: normal; }
 .hero h1 em { font-style: normal; color: var(--wine); }
 .hero .lead, .inner-hero .lead { margin-block-start: 20px; }
 .hero .actions, .inner-hero .actions { margin-block-start: 28px; }
+.booking-dialog {
+  position: fixed;
+  inline-size: min(480px, calc(100% - 32px));
+  max-block-size: calc(100% - 32px);
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  overflow: auto;
+}
+.booking-dialog::backdrop { background: rgb(12 53 43 / .72); }
+.booking-dialog h2 { margin-inline-end: 40px; font-size: 2rem; color: var(--wine); }
+.booking-dialog h2 + p { margin-block-start: 12px; }
+.booking-close {
+  position: absolute;
+  inset: 10px 10px auto auto;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--wine);
+  font: 400 1.75rem/1 var(--body);
+  cursor: pointer;
+}
+.booking-form { display: grid; gap: 8px; margin-block-start: 24px; }
+.booking-form label { font-size: .875rem; font-weight: 700; }
+.booking-form input {
+  min-inline-size: 0;
+  min-block-size: 48px;
+  margin-block-end: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, 1rem);
+}
+.booking-form .button { margin-block-start: 8px; cursor: pointer; }
+.booking-note { color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .hero-media { min-block-size: 568px; position: relative; }
 .hero-media img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 32% center; }
 .location-band { background: var(--surface); color: var(--wine); border-block: 1px solid var(--line); }
@@ -334,7 +382,15 @@ summary::-webkit-details-marker { display: none; }
   body { line-height: 1.5625; }
   .header-inner { min-block-size: 63px; }
   .brand img { inline-size: 44px; }
-  .brand span { font-size: 1.125rem; }
+  .header .brand { gap: 8px; }
+  .header-inner { gap: 12px; }
+  .brand > span:first-of-type { font-size: 1.125rem; }
+  .brand-caption {
+    font-size: 1.25rem;
+    max-inline-size: 4.2rem;
+    white-space: normal;
+    text-align: center;
+  }
   h1 { font-size: 2.75rem; line-height: 1.0455; }
   h2, .review-line h2 { font-size: 2.25rem; line-height: 1.111; }
   h3 { font-size: 1.6875rem; line-height: 1.148; }
@@ -368,7 +424,11 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (max-width: 359px) {
   .hero h1, .inner-grid h1 { --hero-type: 2.375rem; --inner-type: 2.375rem; }
-  .header-inner { gap: 12px; }
+  .header-inner { gap: 8px; }
+  .header .brand { gap: 6px; }
+  .header .brand img { inline-size: 36px; }
+  .header .brand > span:first-of-type { font-size: 1rem; }
+  .brand-caption { font-size: 1.125rem; max-inline-size: 3.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
